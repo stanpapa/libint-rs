@@ -39,7 +39,7 @@ fn build() {
     // parse include paths passed from `libint-src`
     let includes = match std::env::var("DEP_INT2_INCLUDE") {
         Ok(s) => std::env::split_paths(&s).collect::<Vec<PathBuf>>(),
-        Err(e) => panic!("{e}"),
+        Err(e) => panic!("DEP_INT2_INCLUDE not defined: {e}"),
     };
 
     // link libint, so libint_static_init will be found

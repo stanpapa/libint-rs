@@ -9,8 +9,7 @@ repository.workspace = true
 
 [dependencies]
 cxx = { workspace = true }
-# libint-src = { workspace = true, features = ["system", "static"] }
-libint-src = { workspace = true, features = ["static"] }
+libint-src = { workspace = true, features = ["system", "static"] }
 
 [build-dependencies]
 cxx-build = { workspace = true }

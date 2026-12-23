@@ -1,4 +1,9 @@
-use std::{env, fs, path::PathBuf, process::Command, str::FromStr};
+use std::{
+    env, fs,
+    path::{Path, PathBuf},
+    process::Command,
+    str::FromStr,
+};
 
 use semver::Version;
 
@@ -89,8 +94,11 @@ fn probe() -> Result<LibintFlags, LibintError> {
             flags.include =
                 PathBuf::from_str(v).map_err(|_| LibintError::InvalidIncludePath(v.to_string()))?;
         } else if let Some(v) = line.strip_prefix("PROBE_LINK_LIBS=") {
-            flags.link =
-                PathBuf::from_str(v).map_err(|_| LibintError::InvalidLibPath(v.to_string()))?;
+            flags.link = Path::new(v)
+                .parent()
+                .filter(|dir| dir.is_dir())
+                .ok_or_else(|| LibintError::InvalidLibPath(v.to_string()))?
+                .to_path_buf();
         } else if let Some(v) = line.strip_prefix("PROBE_LINK_VERSION=") {
             flags.version = v.parse()?;
         }

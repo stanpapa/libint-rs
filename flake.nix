@@ -43,13 +43,18 @@
 
           buildInputs = with pkgs; [
             cargo-expand
-            clang
             clang-tools
-            mold
           ];
 
-          # use mold for linking
-          RUSTFLAGS = "-C link-arg=-fuse-ld=${pkgs.mold}/bin/mold -C linker=${pkgs.clang}/bin/clang";
+          NIX_LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [
+            pkgs.stdenv.cc.cc
+          ];
+
+          NIX_LD = builtins.readFile "${pkgs.stdenv.cc}/nix-support/dynamic-linker";
+
+          shellHook = ''
+            export LD_LIBRARY_PATH=$NIX_LD_LIBRARY_PATH
+          '';
         };
     });
 }

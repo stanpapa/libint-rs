@@ -204,7 +204,7 @@ impl Configure {
 
         let config = if let Some(multipole_max_order) = self.multipole_max_order {
             config.define(
-                "LIBINT2_MULTIPLE_MAX_ORDER",
+                "LIBINT2_MULTIPOLE_MAX_ORDER",
                 multipole_max_order.to_string(),
             )
         } else {
